@@ -70,7 +70,7 @@ Activity  [compact · Ctrl+I] ─────── Skills ───────
 - Skills lists unique skill directory names after successful `read` calls for `SKILL.md`. This indicates loading, not proof of later use.
 - A new user message clears both lists when Pi starts that message. Tree navigation, compaction, and reload also clear the lists.
 - Assistant text stays visible. Focus mode hides thinking, tool blocks, tool images, and the working indicator. Tools in `alwaysVisibleTools` keep their normal transcript display. Normal mode restores the standard display.
-- When the agent settles, the panel collapses to its header line and writes one record for the turn to the [session log](#how-it-works). The next user message or a Ctrl+I toggle shows the last turn again.
+- When the agent settles, the panel collapses to its header line and writes one record for the turn to the [session log](#how-it-works). A new turn expands the panel again. Ctrl+I does not expand the panel while the agent is settled.
 - The panel also collapses to its header line while an extension prompt waits for input, such as an `ask_user_question` dialog. The prompt takes priority for the available rows. Ctrl+I does not expand the panel until the prompt closes.
 - The header rule follows the terminal width. Skills shares the header when space permits. Narrow terminals place skills below activity.
 - Long lists keep the thinking row visible and display the latest tool rows with an omitted-item count. Earlier items remain in memory until the lists reset.
@@ -139,7 +139,7 @@ Pi currently has no public API to hide all transcript blocks. This version uses 
 
 The adapter checks the rendering interfaces it accesses. A detected incompatibility disables focus mode and reports a warning. These checks do not guarantee compatibility with future Pi versions. Other extensions that replace the transcript renderer can conflict with this adapter. RPC, JSON, and print modes do not install the adapter.
 
-The extension collapses the panel at `agent_settled`, the final idle boundary after retries, compaction retries, and queued messages. A new user message, a turn start, tree navigation, or compaction expands the panel again. Ctrl+I also shows the last turn again until the next turn starts.
+The extension collapses the panel at `agent_settled`, the final idle boundary after retries, compaction retries, and queued messages. A new user message, a turn start, tree navigation, or compaction expands the panel again. Ctrl+I does not expand the collapsed panel. It only changes between normal and focus mode.
 
 The panel also collapses while a Pi extension prompt waits for input. This uses the `ui_prompt_start` and `ui_prompt_end` events that Pi 1.6.0 added. The events cover the select, confirm, input, editor, and custom prompts. This version requires Pi 1.6.0 or later.
 
