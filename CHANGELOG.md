@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-12-27
+
+### Fixed
+
+- Keep the panel collapsed when Ctrl+I toggles focus mode after the agent settles. The panel expands when the next turn starts. This also covers a turn that settled while focus mode was off.
+
 ## [0.5.2] - 2026-12-02
 
 ### Added

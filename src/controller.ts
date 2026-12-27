@@ -100,7 +100,6 @@ export function registerFocusMode(
         ctx.ui.notify("Focus mode is unavailable with this Pi rendering interface.", "warning");
         return;
       }
-      expand();
       setCompact(!compact, ctx);
       if (ctx.isProjectTrusted()) {
         try {
@@ -186,10 +185,8 @@ export function registerFocusMode(
   });
   pi.on("agent_settled", (event, ctx) => {
     activity.settle(event.aborted);
-    if (compact) {
-      collapsed = true;
-      if (!logged) writeSettledTurn(ctx, event.aborted);
-    }
+    collapsed = true;
+    if (compact && !logged) writeSettledTurn(ctx, event.aborted);
     update();
   });
   for (const event of ["session_tree", "session_compact"] as const) {

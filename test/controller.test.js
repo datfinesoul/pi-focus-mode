@@ -265,7 +265,7 @@ test("keeps the collapse when the log fails and warns once", () => {
   h.events.get("session_shutdown")();
 });
 
-test("shows the last stats again when focus mode is toggled", async () => {
+test("keeps the collapsed panel when focus mode is toggled after settle", async () => {
   const h = harness("tui", { enabled: true });
   h.events.get("session_start")({}, h.ctx);
   h.events.get("message_start")({ message: { role: "user" } });
@@ -273,8 +273,31 @@ test("shows the last stats again when focus mode is toggled", async () => {
   assert.equal(h.widget().render(100).length, 1);
   await h.toggle();
   await h.toggle();
-  assert(h.widget().render(100).length > 1);
+  // Toggling in the finished state must not expand the last turn again.
+  assert.equal(h.widget().render(100).length, 1);
   assert.equal(h.log.length, 1);
+  // A repeated settle after toggling must not write the same turn twice.
+  h.events.get("agent_settled")({ aborted: false }, h.ctx);
+  assert.equal(h.log.length, 1);
+  // The next turn still expands the panel.
+  h.events.get("turn_start")({});
+  assert(h.widget().render(100).length > 1);
+  h.events.get("session_shutdown")();
+});
+
+test("stays collapsed when focus mode is turned on after settling while off", async () => {
+  const h = harness();
+  h.events.get("session_start")({}, h.ctx);
+  h.events.get("message_start")({ message: { role: "user" } });
+  h.events.get("agent_settled")({ aborted: false }, h.ctx);
+  assert.deepEqual(h.log, []);
+  await h.toggle();
+  // The turn finished while focus mode was off, so enabling it now
+  // shows only the header, not the expanded last turn.
+  assert.equal(h.widget().render(100).length, 1);
+  assert.deepEqual(h.log, []);
+  h.events.get("message_start")({ message: { role: "user" } });
+  assert(h.widget().render(100).length > 1);
   h.events.get("session_shutdown")();
 });
 
